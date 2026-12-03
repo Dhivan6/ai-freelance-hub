@@ -14,11 +14,16 @@ if (session_status() == PHP_SESSION_NONE) {
 </head>
 <body>
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-        <div class="container-fluid">
+        <div class="container">
             <a class="navbar-brand" href="/ai_freelance/index.php">AI Freelance Hub</a>
             <div class="ms-auto">
-                <a class="btn btn-outline-light btn-sm" href="/ai_freelance/login.php">Login</a>
+                <?php if (isset($_SESSION['user_id'])) { ?>
+                <span class="text-white me-2">Hi, <?php echo $_SESSION['full_name']; ?></span>
+                <a class="btn btn-outline-light btn-sm" href="/ai_freelance/auth/logout.php">Logout</a>
+                <?php } else { ?>
+                <a class="btn btn-outline-light btn-sm" href="/ai_freelance/auth/login.php">Login</a>
                 <a class="btn btn-primary btn-sm" href="/ai_freelance/auth/register.php">Register</a>
+                <?php } ?>
             </div>
         </div>
     </nav>
