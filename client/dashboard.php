@@ -1,0 +1,14 @@
+<?php
+session_start();
+
+if (!isset($_SESSION['user_id'])){
+    header("Location: ../auth/login.php");
+    exit;
+}
+
+include '../includes/header.php';
+?>
+
+<h2>Client Dashboard</h2>
+<p>Welcome, <?php echo $_SESSION['full_name']; ?>!</p>
+<?php include '../includes/footer.php'; ?>
